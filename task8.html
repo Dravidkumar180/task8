@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do Application</title>
+</head>
+<body>
+
+    <div class="container">
+        <h2>My To-Do List</h2>
+        <input type="text" id="taskInput" placeholder="Enter your task">
+        <button id="addBtn">Add Task</button>
+        <ol id="taskList"></ol>
+    </div>
+
+    
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+    }
+
+    .container {
+        width: 400px;
+        margin: 50px auto;
+        text-align: center;
+    }
+
+    input {
+        padding: 8px;
+        width: 70%;
+    }
+
+    button {
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+    li {
+        margin: 10px 0;
+        cursor: pointer;
+    }
+    </style>
+
+    <script>
+
+const input = document.querySelector("#taskInput");
+const button = document.querySelector("#addBtn");
+const list = document.querySelector("#taskList");
+
+
+button.addEventListener("click", function () {
+
+    // Get user input value
+    const taskValue = input.value;
+
+    // Create new <li>
+    const li = document.createElement("li");
+
+    // Set innerText from user input
+    li.innerText = taskValue;
+
+    // Appling the styling using style.property
+    li.style.backgroundColor = "#d4edda";
+    li.style.padding = "8px";
+    li.style.borderRadius = "5px";
+
+    // Add class using setAttribute()
+    li.setAttribute("class", "task-item");
+
+    list.append(li);
+
+    li.addEventListener("click", function () {
+        li.remove();
+    });
+
+    input.value = "";
+});
+
+</script>
+
+
+</body>
+</html>
